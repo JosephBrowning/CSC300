@@ -1,0 +1,77 @@
+#include <iostream>
+#include <fstream>
+#include <cstdio>
+using namespace std;
+
+
+class bstree
+{
+ public:
+	bstree();
+	void in( );
+	void pre( );
+	void post( );
+	void insert( int x );
+	int search( int x );
+ private:
+	void insertI( int x );
+	void insertR( int x );
+	int searchI( int x );
+	int searchR( int x );
+	void pre(int r);
+	int *tr;    // array
+	int LAST;   // last valid location 
+};
+
+// use 64 as size
+bstree::bstree()
+{
+	tr = new int[64];
+	LAST = 63;
+}
+void bstree::pre(int r)
+{
+    if ( r > LAST)
+        return;
+    printf("%2d ", tr[r]);
+    pre(r*2);
+	pre(r*2+1);
+}
+
+void bstree::in()
+{
+}
+
+void bstree::pre()
+{
+ pre(1);
+}
+
+void bstree::post()
+{
+}
+
+void bstree::insert( int val )
+{
+}
+
+int bstree::search( int val )
+{
+}
+
+
+int main(int argc, char *argv[])
+{
+ bstree t;
+ t.insert( 8 );
+ t.pre();
+ int v;
+ printf("Value to search: ");
+ scanf("%d", &v);
+ printf("Found: %d\n", t.search(v));
+
+ return 0;
+}
+
+
+
